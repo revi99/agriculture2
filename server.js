@@ -45,3 +45,12 @@ app.listen(PORT, () => {
 app.get('/', (req, res) => {
   res.send('Backend is up and running ✅');
 });
+
+const path = require("path");
+
+// Serve frontend
+app.use(express.static(path.join(__dirname, "dist")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
